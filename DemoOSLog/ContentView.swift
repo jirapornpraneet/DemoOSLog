@@ -8,12 +8,36 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var viewModel = ContentViewModel()
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("OSLog")
+            
+            Button("Log Debug") {
+                viewModel.logDebug()
+            }
+            .buttonStyle(.bordered)
+            
+            Button("Log Info") {
+                viewModel.logInfo()
+            }
+            .buttonStyle(.bordered)
+            
+            Button("Log Notice") {
+                viewModel.logNotice()
+            }
+            .buttonStyle(.bordered)
+            
+            Button("Log Error") {
+                viewModel.logEror()
+            }
+            .buttonStyle(.bordered)
+            
+            Button("Log Fault") {
+                viewModel.logFault()
+            }
+            .buttonStyle(.bordered)
         }
         .padding()
     }
